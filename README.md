@@ -1,14 +1,14 @@
 # Meta AI Scraper
 
-[![Meta AI Scraper by cloro](https://github.com/cloro-dev/meta-ai-scraper/blob/main/meta-ai-scraper-hero-image.png)](https://cloro.dev/meta-ai/?utm_source=github)
+[![Meta AI Scraper by cloro](https://github.com/cloro-dev/meta-ai-scraper/blob/main/meta-ai-scraper-hero-image.png)](https://cloro.com/meta-ai/?utm_source=github)
 
-[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
+[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.com/)
 
-The [Meta AI scraper](https://cloro.dev/meta-ai/?utm_source=github) by cloro is an API that returns the answers of Meta AI at `meta.ai` as structured data: the answer text, its sources and its citations. cloro sends each prompt in a logged-out session and returns the answer as JSON, with the answer as Markdown and a URL to the page HTML on request.
+The [Meta AI scraper](https://cloro.com/meta-ai/?utm_source=github) by cloro is an API that returns the answers of Meta AI at `meta.ai` as structured data: the answer text, its sources and its citations. cloro sends each prompt in a logged-out session and returns the answer as JSON, with the answer as Markdown and a URL to the page HTML on request.
 
 ## How do you scrape Meta AI?
 
-1. Get an API key at [cloro.dev](https://cloro.dev/?utm_source=github&utm_medium=readme).
+1. Get an API key at [cloro.com](https://cloro.com/?utm_source=github&utm_medium=readme).
 2. POST a prompt and a country to `https://api.cloro.dev/v1/monitor/meta-ai`.
 3. Read the parsed fields from the JSON response.
 
@@ -43,7 +43,7 @@ curl -X POST https://api.cloro.dev/v1/monitor/meta-ai \
   -d '{"prompt": "Which CRM do small agencies use most?", "country": "US"}'
 ```
 
-Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.dev/docs/api-reference/endpoint/monitor-meta-ai).
+Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.com/docs/api-reference/endpoint/monitor-meta-ai).
 
 ### Request parameters
 
@@ -99,12 +99,12 @@ Where Meta AI is not offered, it answers that it is not available in your region
 
 Alongside `text`:
 
-1. **`sources`**: the web pages that Meta AI found for the answer, one entry per URL in Meta's order, each with position, label (the page title) and URL. The array is empty when Meta AI answers without a web search ([schema](https://cloro.dev/docs/api-reference/endpoint/meta-ai/sources)).
-2. **`citationPills`**: one entry per chip and source pair, with the cited domain. A chip that names 3 pages gives 3 entries with the same `citationPillId`. `position` points to the page in `sources` ([schema](https://cloro.dev/docs/api-reference/endpoint/meta-ai/citation-pills)).
+1. **`sources`**: the web pages that Meta AI found for the answer, one entry per URL in Meta's order, each with position, label (the page title) and URL. The array is empty when Meta AI answers without a web search ([schema](https://cloro.com/docs/api-reference/endpoint/meta-ai/sources)).
+2. **`citationPills`**: one entry per chip and source pair, with the cited domain. A chip that names 3 pages gives 3 entries with the same `citationPillId`. `position` points to the page in `sources` ([schema](https://cloro.com/docs/api-reference/endpoint/meta-ai/citation-pills)).
 3. **`markdown`**: the answer in Markdown, as Meta AI writes it. Section headings, lists and tables are only in this field, and the citation chips are not in it. Only when you set `include.markdown`.
 4. **`html`**: a URL to the page that Meta AI drew for the answer. Only when you set `include.html`.
 
-Full field-level schemas are in the [endpoint reference](https://cloro.dev/docs/api-reference/endpoint/monitor-meta-ai).
+Full field-level schemas are in the [endpoint reference](https://cloro.com/docs/api-reference/endpoint/monitor-meta-ai).
 
 ## Use cases
 
@@ -120,11 +120,11 @@ No. Meta's developer APIs run Meta's models on prompts from your own app, and yo
 
 ### Does cloro see what a logged-in user sees?
 
-No. cloro asks Meta AI in a logged-out session, so the answer has no personal history or account settings in it. Logged out, Meta AI ends some prompts without an answer, for example some "best X" product prompts. Those requests fail, and a retry of the same prompt does not help. Failed requests cost nothing ([billing](https://cloro.dev/docs/guides/billing)).
+No. cloro asks Meta AI in a logged-out session, so the answer has no personal history or account settings in it. Logged out, Meta AI ends some prompts without an answer, for example some "best X" product prompts. Those requests fail, and a retry of the same prompt does not help. Failed requests cost nothing ([billing](https://cloro.com/docs/guides/billing)).
 
 ### What does a request cost?
 
-4 credits on the async API, the same as Google AI Mode and Bing AI Mode. A sync request adds 2 credits, and a US `state` adds 2 more ([pricing](https://cloro.dev/docs/guides/providers)).
+4 credits on the async API, the same as Google AI Mode and Bing AI Mode. A sync request adds 2 credits, and a US `state` adds 2 more ([pricing](https://cloro.com/docs/guides/providers)).
 
 ### Which SDK methods call this endpoint?
 
@@ -132,21 +132,21 @@ In Python, `client.monitor.meta_ai(prompt=..., country=..., state=..., include=.
 
 ### How do I run a large prompt set on a schedule?
 
-Send each prompt as `payload` with `taskType: "META_AI"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.dev/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
+Send each prompt as `payload` with `taskType: "META_AI"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
 
 ### What is the recommended timeout?
 
-At least 5 minutes (300 seconds), because cloro retries failed attempts server-side before it answers ([retries and cancellation](https://cloro.dev/docs/guides/error-handling#retries-and-cancellation)).
+At least 5 minutes (300 seconds), because cloro retries failed attempts server-side before it answers ([retries and cancellation](https://cloro.com/docs/guides/error-handling#retries-and-cancellation)).
 
 ## Learn more
 
-- **Endpoint reference:** [cloro.dev/docs](https://cloro.dev/docs/api-reference/endpoint/monitor-meta-ai)
-- **Product page:** [cloro.dev/meta-ai](https://cloro.dev/meta-ai/)
+- **Endpoint reference:** [cloro.com/docs](https://cloro.com/docs/api-reference/endpoint/monitor-meta-ai)
+- **Product page:** [cloro.com/meta-ai](https://cloro.com/meta-ai/)
 
 ## Other cloro scrapers
 
-[AI Mode](https://cloro.dev/ai-mode/) · [AI Overview](https://cloro.dev/ai-overview/) · [Bing AI Mode](https://cloro.dev/bing-ai-mode/) · [Bing Search](https://cloro.dev/bing-search-api/) · [ChatGPT](https://cloro.dev/chatgpt/) · [Gemini](https://cloro.dev/gemini/) · [Google Search](https://cloro.dev/google-search/) · [Google News](https://cloro.dev/google-news/)
+[AI Mode](https://cloro.com/ai-mode/) · [AI Overview](https://cloro.com/ai-overview/) · [Bing AI Mode](https://cloro.com/bing-ai-mode/) · [Bing Search](https://cloro.com/bing-search-api/) · [ChatGPT](https://cloro.com/chatgpt/) · [Gemini](https://cloro.com/gemini/) · [Google Search](https://cloro.com/google-search/) · [Google News](https://cloro.com/google-news/)
 
 ## Contact us
 
-Questions or support: [ask the docs AI assistant](https://cloro.dev/docs/?assistant).
+Questions or support: [ask the docs AI assistant](https://cloro.com/docs/?assistant).
