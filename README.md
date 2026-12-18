@@ -124,7 +124,7 @@ No. cloro asks Meta AI in a logged-out session, so the answer has no personal hi
 
 ### What does a request cost?
 
-4 credits on the async API, the same as Google AI Mode and Bing AI Mode. A sync request adds 2 credits, and a US `state` adds 2 more ([pricing](https://cloro.com/docs/guides/providers)).
+4 credits, the same as Google AI Mode and Bing AI Mode. A US `state` adds 2 credits ([pricing](https://cloro.com/docs/guides/providers)).
 
 ### Which SDK methods call this endpoint?
 
@@ -132,7 +132,7 @@ In Python, `client.monitor.meta_ai(prompt=..., country=..., state=..., include=.
 
 ### How do I run a large prompt set on a schedule?
 
-Send each prompt as `payload` with `taskType: "META_AI"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)). Async tasks have no sync surcharge.
+Send each prompt as `payload` with `taskType: "META_AI"` to `POST /v1/async/task`, or up to 500 at a time to `POST /v1/async/task/batch`. Collect the results by webhook or by polling ([async requests](https://cloro.com/docs/guides/making-requests/async)).
 
 ### What is the recommended timeout?
 
