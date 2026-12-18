@@ -124,7 +124,7 @@ No. cloro asks Meta AI in a logged-out session, so the answer has no personal hi
 
 ### What does a request cost?
 
-4 credits, the same as Google AI Mode and Bing AI Mode. A sync request and an async task cost the same. A US `state` adds 2 credits ([pricing](https://cloro.com/docs/guides/providers)).
+4 credits, the same as Google AI Mode and Bing AI Mode. A US `state` adds 2 credits ([pricing](https://cloro.com/docs/guides/providers)).
 
 ### Which SDK methods call this endpoint?
 
